@@ -1,25 +1,41 @@
-import logo from './logo.svg';
+import React, { Component } from 'react';
+import Header from './components/Header';
+import Song from './components/Song';
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+  componentDidMount() {
+    console.log('La aplicación Mi Biblioteca Musical se ha cargado correctamente.');
+  }
+
+  render() {
+    return (
+      <div className="app-container">
+        <Header />
+
+        <main className="songs-list">
+          <Song
+            title="Faded"
+            artist="Alan Walker"
+            album="Different World"
+            duration="3:32"
+          />
+          <Song
+            title="Flashing Lights"
+            artist="Kanye West"
+            album="Graduation"
+            duration="3:57"
+          />
+          <Song
+            title="Belanova"
+            artist="Peso Pluma & Tito Double P"
+            album="Éxodo"
+            duration="2:44"
+          />
+        </main>
+      </div>
+    );
+  }
 }
 
 export default App;
