@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -12,73 +11,21 @@ body {
 }
 
 .app-container {
-  max-width: 720px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 40px 20px;
 }
 
-/* Encabezado (Header.js) */
-.app-header {
-  text-align: center;
-  margin-bottom: 32px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #282828;
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-.app-header h1 {
-  font-size: 2.2rem;
-  color: #1db954;
-  margin-bottom: 8px;
-}
 
-.app-header p {
-  color: #b3b3b3;
-  font-size: 1rem;
-}
-
-/* Lista de canciones (App.js) */
-.songs-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Tarjeta de cada canción (Song.js) */
-.song-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #181818;
-  padding: 18px 22px;
-  border-radius: 10px;
-  border: 1px solid #282828;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.song-card:hover {
-  background-color: #242424;
-  transform: translateY(-2px);
-}
-
-.song-title {
-  font-size: 1.2rem;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
-
-.song-artist {
-  font-size: 0.95rem;
-  color: #b3b3b3;
-  margin-bottom: 2px;
-}
-
-.song-album {
-  font-size: 0.85rem;
-  color: #777777;
-}
-
-.song-duration {
-  font-size: 0.95rem;
-  color: #1db954;
-  font-weight: 600;
+@media (max-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
 }

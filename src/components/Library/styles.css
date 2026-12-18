@@ -1,0 +1,25 @@
+.library {
+  background-color: #161616;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #1db954;
+}
+
+.library h2 {
+  font-size: 1.35rem;
+  color: #1db954;
+  margin-bottom: 16px;
+}
+
+.empty-message {
+  color: #b3b3b3;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.songs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

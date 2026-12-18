@@ -1,41 +1,65 @@
-import React, { Component } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
-import Song from './components/Song';
+import SearchResults from './components/SearchResults';
+import Library from './components/Library';
 import './App.css';
 
-class App extends Component {
-  componentDidMount() {
-    console.log('La aplicación Mi Biblioteca Musical se ha cargado correctamente.');
-  }
+const App = () => {
+  
+  const [searchResults] = useState([
+    {
+      id: 1,
+      title: 'Faded',
+      artist: 'Alan Walker',
+      album: 'Different World',
+      duration: '3:32',
+    },
+    {
+      id: 2,
+      title: 'Flashing Lights',
+      artist: 'Kanye West',
+      album: 'Graduation',
+      duration: '3:57',
+    },
+    {
+      id: 3,
+      title: 'Belanova',
+      artist: 'Peso Pluma & Tito ',
+      album: 'Exodo',
+      duration: '2:44',
+    },
+  ]);
 
-  render() {
-    return (
-      <div className="app-container">
-        <Header />
+ 
+  const [library, setLibrary] = useState([]);
 
-        <main className="songs-list">
-          <Song
-            title="Faded"
-            artist="Alan Walker"
-            album="Different World"
-            duration="3:32"
-          />
-          <Song
-            title="Flashing Lights"
-            artist="Kanye West"
-            album="Graduation"
-            duration="3:57"
-          />
-          <Song
-            title="Belanova"
-            artist="Peso Pluma & Tito Double P"
-            album="Éxodo"
-            duration="2:44"
-          />
-        </main>
-      </div>
-    );
-  }
-}
+  
+  useEffect(() => {
+    console.log(`La biblioteca se actualizó. Total de canciones: ${library.length}`);
+  }, [library]);
+
+  
+  const handleAddSong = (songToAdd) => {
+    const alreadyExists = library.some((song) => song.id === songToAdd.id);
+
+    if (!alreadyExists) {
+      setLibrary([...library, songToAdd]);
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <Header />
+
+      <main className="main-content">
+        <SearchResults
+          songs={searchResults}
+          onAddSong={handleAddSong}
+        />
+        <Library songs={library} />
+      </main>
+    </div>
+  );
+};
 
 export default App;
